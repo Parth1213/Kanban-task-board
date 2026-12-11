@@ -216,6 +216,42 @@ button {
   background: #e3fcef;
   color: #006644;
 }
+/* Filter Bar */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.filter-bar input {
+  flex: 2 1 260px;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.filter-bar select {
+  flex: 1 1 160px;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  padding: 1.5rem 0.5rem;
+  border: 1px dashed var(--border-color);
+  border-radius: 6px;
+}
 
 /* 6. Mobile Responsiveness */
 @media (max-width: 768px) {
