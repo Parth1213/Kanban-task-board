@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanban Task Board</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <h1>Kanban Board</h1>
+      <button type="button" id="theme-toggle" class="btn-secondary" aria-label="Toggle dark mode">
+        Dark Mode
+      </button>
+    </div>
+
+    <form id="task-form" class="task-form">
+      <input
+        type="text"
+        id="task-title"
+        placeholder="Task title (e.g., Build REST API)"
+        required
+      />
+      <input
+        type="text"
+        id="task-desc"
+        placeholder="Short description (optional)"
+      />
+      <select id="task-priority" aria-label="Task priority">
+        <option value="low">Low Priority</option>
+        <option value="medium" selected>Medium Priority</option>
+        <option value="high">High Priority</option>
+      </select>
+      <button type="submit" class="btn-primary">Add Task</button>
+    </form>
+  </header>
+
+  <main class="board" id="board">
+    <!-- Column 1: To Do -->
+    <section class="column" data-status="todo">
+      <div class="column-header">
+        <h2>To Do</h2>
+        <span class="task-count" id="count-todo">1</span>
+      </div>
+      <div class="task-list" id="list-todo">
+        <!-- Sample static card to test layout (will be replaced dynamically in Step 3) -->
+        <article class="task-card" draggable="true" data-id="sample-1">
+          <div class="card-top">
+            <span class="badge priority-high">High</span>
+            <button type="button" class="btn-delete" data-delete-id="sample-1" aria-label="Delete task">
+              &times;
+            </button>
+          </div>
+          <h3 class="card-title">Setup Git workflow</h3>
+          <p class="card-desc">Create dev and feature branches for the Kanban project.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Column 2: In Progress -->
+    <section class="column" data-status="in-progress">
+      <div class="column-header">
+        <h2>In Progress</h2>
+        <span class="task-count" id="count-in-progress">0</span>
+      </div>
+      <div class="task-list" id="list-in-progress"></div>
+    </section>
+
+    <!-- Column 3: Done -->
+    <section class="column" data-status="done">
+      <div class="column-header">
+        <h2>Done</h2>
+        <span class="task-count" id="count-done">0</span>
+      </div>
+      <div class="task-list" id="list-done"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
