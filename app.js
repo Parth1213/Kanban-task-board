@@ -95,5 +95,55 @@ board.addEventListener('click', (e) => {
   renderBoard();
 });
 
+// 8. Native Drag-and-Drop
+const columns = document.querySelectorAll('.column');
+
+// A. Drag Start & End (Event Delegation on Board)
+board.addEventListener('dragstart', (e) => {
+  const card = e.target.closest('.task-card');
+  if (!card) return;
+
+  e.dataTransfer.setData('text/plain', card.dataset.id);
+  e.dataTransfer.effectAllowed = 'move';
+  card.classList.add('dragging');
+});
+
+board.addEventListener('dragend', (e) => {
+  const card = e.target.closest('.task-card');
+  if (card) card.classList.remove('dragging');
+});
+
+// B. Drop Zones (Columns)
+columns.forEach((column) => {
+  column.addEventListener('dragover', (e) => {
+    e.preventDefault(); // Mandatory: tells browser this column accepts drops
+    e.dataTransfer.dropEffect = 'move';
+    column.classList.add('drag-over');
+  });
+
+  column.addEventListener('dragleave', (e) => {
+    // Only remove highlight when leaving the column itself, not its child elements
+    if (!column.contains(e.relatedTarget)) {
+      column.classList.remove('drag-over');
+    }
+  });
+
+  column.addEventListener('drop', (e) => {
+    e.preventDefault();
+    column.classList.remove('drag-over');
+
+    const draggedId = e.dataTransfer.getData('text/plain');
+    const newStatus = column.dataset.status;
+
+    // Update task status in state and re-render
+    const task = tasks.find((t) => t.id === draggedId);
+    if (task && task.status !== newStatus) {
+      task.status = newStatus;
+      renderBoard();
+    }
+  });
+});
+
 // 8. Initial Render
 renderBoard();
+
