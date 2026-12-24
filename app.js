@@ -28,6 +28,59 @@ const counts = {
   'done': document.getElementById('count-done')
 };
 
+// dark-mode light-mode
+const THEME_KEY = 'kanban_theme_v1';
+const themeToggle = document.getElementById('theme-toggle');
+
+function applyTheme(theme) {
+  const isDark = theme === 'dark';
+
+  if (isDark) {
+    document.documentElement.dataset.theme = 'dark';
+  } else {
+    delete document.documentElement.dataset.theme;
+  }
+
+  if (themeToggle) {
+    themeToggle.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+    themeToggle.setAttribute('aria-pressed', String(isDark));
+  }
+
+  try {
+    localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+  } catch {
+    // Ignore storage errors in restricted browsing modes
+  }
+}
+
+function initTheme() {
+  let savedTheme = null;
+  try {
+    savedTheme = localStorage.getItem(THEME_KEY);
+  } catch {
+    savedTheme = null;
+  }
+
+  if (savedTheme === 'dark' || savedTheme === 'light') {
+    applyTheme(savedTheme);
+    return;
+  }
+
+  const prefersDark =
+    window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(prefersDark ? 'dark' : 'light');
+}
+
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    const nextTheme =
+      document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(nextTheme);
+  });
+}
+
+initTheme();
+
 // 3. Helper: Prevent HTML injection from user input
 function escapeHTML(str) {
   const div = document.createElement('div');
